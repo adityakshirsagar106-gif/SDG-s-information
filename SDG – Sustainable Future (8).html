@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SDG – Sustainable Future</title>
+<meta name="claude:search" content="A six-page educational website about the United Nations Sustainable Development Goals. Visitors explore the 17 goals, their history, global challenges, impact and actions to take, in a dark theme with purple accents.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#111014;--v:#8b4dff;--v2:#a87bff;--line:#3a2766;--t:#fff;--m:#c2c0ca;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--m);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3{color:var(--t);line-height:1.2}h1{font-size:clamp(2.1rem,6vw,3.6rem);font-weight:800}h2{font-size:1.7rem;margin:64px 0 22px}a{color:var(--v2)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;background:#000;border-bottom:1px solid #1d1530;padding:env(safe-area-inset-top,0px) 5% 0}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:12px}
+.logo{font-weight:800;color:var(--v2);text-decoration:none}
+.links{display:flex;gap:18px}.links a{color:var(--t);text-decoration:none;font-size:.9rem}.links a.on{color:var(--v2);font-weight:600}
+.burger{display:none}
+@media(max-width:880px){.burger{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;background:#000;flex-direction:column;padding:16px 5%;border-bottom:1px solid var(--line)}.links.open{display:flex}}
+main{max-width:1100px;margin:auto;padding:110px 5% 40px;animation:in .45s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.head{text-align:center;padding:36px 0}.head p{max-width:620px;margin:16px auto}
+.hero{position:relative;padding:70px 0}.orb{width:120px;font-size:80px;margin:0 auto 20px;filter:drop-shadow(0 0 30px var(--v));line-height:1.4}
+.btn{display:inline-block;background:var(--v);color:#fff;border:1px solid var(--v);border-radius:99px;padding:11px 30px;font:600 1rem Inter,sans-serif;text-decoration:none;cursor:pointer;margin-top:12px}
+.btn.ghost{background:none}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:.25s}.card:hover{transform:translateY(-4px);border-color:var(--v)}
+.card h3{margin-bottom:8px}.ico{font-size:2.2rem}ul{padding-left:20px}
+.goal{border-top:6px solid var(--c);display:flex;flex-direction:column;align-items:flex-start}.num{background:var(--c);color:#000;font-weight:800;border-radius:10px;padding:2px 12px;margin-bottom:12px}
+.goal button{margin-top:12px;background:none;border:1px solid var(--c);color:#fff;border-radius:99px;padding:6px 18px;cursor:pointer;font:inherit}.more{margin-top:12px}
+.time{border-left:2px solid var(--v);padding-left:24px;display:grid;gap:18px}.time .card{position:relative}.time .card:before{content:"";position:absolute;left:-32px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--v)}
+.sol{color:var(--v2);font-weight:600}
+.ripple{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}.ripple div{border:2px solid var(--v);border-radius:50%;width:140px;height:140px;display:grid;place-content:center;text-align:center;color:#fff}
+.quote{font-size:1.5rem;color:#fff;text-align:center;margin:40px auto;max-width:640px}
+footer{border-top:1px solid var(--line);padding:40px 5%;text-align:center}footer a{margin:0 9px;display:inline-block}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const html=htm.bind(React.createElement),{useState,useEffect}=React;
+const PAGES=[["home","Home"],["about","About SDG"],["goals","17 Goals"],["challenges","Challenges & Solutions"],["impact","Our Impact"],["action","Take Action"]];
+const G=`#E5243B|🤝|No Poverty|End poverty in all its forms everywhere.|Covers social protection, fair access to resources and resilience to disasters.
+#DDA63A|🌾|Zero Hunger|End hunger and improve nutrition through sustainable farming.|Supports small farmers, food security and productive, resilient agriculture.
+#4C9F38|❤️|Good Health and Well-being|Ensure healthy lives for people of all ages.|Addresses maternal and child health, disease, mental health and health coverage.
+#C5192D|📚|Quality Education|Give everyone inclusive, quality, lifelong learning.|Includes free primary and secondary schooling, skills and literacy.
+#FF3A21|⚖️|Gender Equality|Achieve equality and empower all women and girls.|Targets discrimination, violence, child marriage and unequal leadership.
+#26BDE2|💧|Clean Water and Sanitation|Safe water and sanitation for all.|Includes hygiene, water quality, efficient use and protecting ecosystems.
+#FCC30B|☀️|Affordable and Clean Energy|Reliable, sustainable and modern energy for all.|Expands access, renewable energy and energy efficiency.
+#A21942|💼|Decent Work and Economic Growth|Inclusive growth and decent work for everyone.|Promotes jobs, safe workplaces and an end to forced and child labour.
+#FD6925|🏗️|Industry, Innovation and Infrastructure|Build resilient infrastructure and foster innovation.|Encourages cleaner industry, research and wider internet access.
+#DD1367|🟰|Reduced Inequalities|Reduce inequality within and among countries.|Supports inclusion, fair policies and safe, orderly migration.
+#FD9D24|🏙️|Sustainable Cities and Communities|Make cities inclusive, safe, resilient and sustainable.|Covers housing, transport, green spaces, air quality and waste.
+#BF8B2E|♻️|Responsible Consumption and Production|Use resources wisely and waste less.|Aims to cut food waste, manage chemicals safely and recycle more.
+#3F7E44|🌍|Climate Action|Take urgent action against climate change and its impacts.|Builds resilience, climate education and national climate plans.
+#0A97D9|🐟|Life Below Water|Conserve oceans, seas and marine resources.|Tackles marine pollution, acidification and overfishing.
+#56C02B|🌳|Life on Land|Protect land ecosystems and halt biodiversity loss.|Includes forests, soil restoration and protecting threatened species.
+#00689D|🕊️|Peace, Justice and Strong Institutions|Peaceful societies and justice for all.|Seeks less violence and corruption, and accountable institutions.
+#19486A|🔗|Partnerships for the Goals|Work together globally to deliver the goals.|Covers finance, technology, trade, data and cooperation.`.split("\n").map(r=>r.split("|"));
+const Card=([i,t,d])=>html`<article class="card" key=${t}><div class="ico" aria-hidden="true">${i}</div><h3>${t}</h3><div>${d}</div></article>`;
+const Cards=({d})=>html`<div class="grid">${d.map(Card)}</div>`;
+const List=a=>html`<ul>${a.split(";").map(x=>html`<li key=${x}>${x}</li>`)}</ul>`;
+const Head=({t,s,i})=>html`<header class="head"><div class="orb" aria-hidden="true">${i}</div><h1>${t}</h1>${s&&html`<p>${s}</p>`}</header>`;
+function Goal({g,n}){const[o,set]=useState(false),[c,i,t,d,m]=g;return html`<article class="card goal" style=${{"--c":c}}><span class="num">${n}</span><div class="ico" aria-hidden="true">${i}</div><h3>${t}</h3><p>${d}</p><button aria-expanded=${o} onClick=${()=>set(!o)}>${o?"Show less":"Learn More"}</button>${o&&html`<div class="more"><p>${m}</p><a href=${"https://sdgs.un.org/goals/goal"+n} target="_blank" rel="noopener">Read the official UN page</a></div>`}</article>`}
+const view={
+home:()=>html`<div class="head hero"><div class="orb" aria-hidden="true">🌍</div><h1>Building a Sustainable Future Together</h1><h2 style=${{margin:"18px 0"}}>17 Goals. One Planet. One Future.</h2><p>The Sustainable Development Goals are a shared plan to end poverty, protect the planet and help everyone live in peace and prosperity.</p><a class="btn" href="#goals">Explore SDGs</a></div>
+<${Cards} d=${[["🎯","Mission","To create awareness, encourage responsibility and inspire collective action towards achieving a sustainable, inclusive and better world for everyone."],["🔭","Vision","A world without poverty, inequality or environmental destruction, where every individual has access to a healthy, peaceful and sustainable future."]]}/>
+<h2>Why sustainable development matters</h2><p>It means meeting today’s needs without limiting what future generations can do. People, prosperity and nature depend on each other, so progress in one area should not come at the cost of another.</p>`,
+about:()=>html`<${Head} i="🧭" t="Understanding Sustainable Development Goals"/><h2>What are SDGs?</h2><p>They are 17 interconnected global goals, with 169 targets, adopted by all UN Member States in 2015 as part of the 2030 Agenda for Sustainable Development.</p>
+<h2>History of SDGs</h2><div class="time">${[["1987","The Brundtland Report defines sustainable development."],["1992","The Rio Earth Summit adopts Agenda 21, a global action plan."],["2000","The Millennium Declaration leads to eight Millennium Development Goals (MDGs), due by 2015."],["2012","The Rio+20 conference starts the process to create the SDGs."],["September 2015","World leaders adopt the 2030 Agenda and its 17 SDGs, built around people, planet, prosperity, peace and partnership."],["2030","The target year for achieving the goals."]].map(([y,d])=>html`<div class="card" key=${y}><h3>${y}</h3>${d}</div>`)}</div>
+<h2>Importance of SDGs</h2><${Cards} d=${[["🍲","Poverty and hunger","They direct support to people who lack income and food."],["🩺","Education and health","They push for schooling and healthcare that reach everyone."],["⚖️","Gender equality","They seek equal rights and opportunities for women and girls."],["🌿","Environment","They protect climate, water, oceans and forests."],["📈","Economic growth","They link growth to decent work and lower harm."],["🤝","Peace and partnerships","They encourage fair institutions and global cooperation."]]}/>`,
+goals:()=>html`<${Head} i="🎨" t="Explore the 17 Global Goals" s="Select Learn More on any goal."/><div class="grid">${G.map((g,k)=>html`<${Goal} key=${k} g=${g} n=${k+1}/>`)}</div>`,
+challenges:()=>html`<${Head} i="🧩" t="Global Challenges, Practical Solutions"/>${[["🍲","Poverty and Hunger","Lack of basic necessities and food insecurity.","Employment opportunities, food security and social support."],["🌡️","Climate Change","Rising temperatures, pollution and extreme weather.","Renewable energy, afforestation and reduced emissions."],["📚","Lack of Quality Education","Unequal access to education and learning resources.","Accessible education, digital learning and scholarships."],["🚱","Water Scarcity","Limited access to safe drinking water.","Rainwater harvesting, water conservation and sanitation."],["⚖️","Inequality","Unequal opportunities and discrimination.","Equal rights, inclusive policies and empowerment."],["🏭","Environmental Pollution","Plastic waste, air pollution and improper waste disposal.","Recycling, waste management and sustainable lifestyles."]].map(([i,t,c,s])=>html`<section key=${t}><h2>${i} ${t}</h2><div class="grid"><div class="card"><h3>Challenge</h3>${c}</div><div class="card"><h3 class="sol">Solution</h3>${s}</div></div></section>`)}`,
+impact:()=>html`<${Head} i="🌱" t="Small Actions, Global Impact" s="The goals guide governments, organisations and people towards better lives and a healthier environment."/><${Cards} d=${[["👥","Social Impact",List("Better education;Improved healthcare;Gender equality;Reduced poverty")],["🌳","Environmental Impact",List("Cleaner air and water;Forest conservation;Protection of biodiversity;Climate awareness")],["💡","Economic Impact",List("Employment opportunities;Sustainable industries;Innovation and technology;Responsible economic growth")]]}/><h2>How actions add up</h2><div class="ripple">${["You","Your school or workplace","Your community","Our world"].map(x=>html`<div key=${x}>${x}</div>`)}</div><p class="quote">Every positive action creates a ripple effect towards a better world.</p>`,
+action:()=>html`<${Head} i="✊" t="Be the Change. Take Action Today." s="Students, individuals, communities and organisations can all contribute."/><div id="ways"><${Cards} d=${[["🙋","Individual Actions",List("Save electricity and water;Avoid single-use plastics;Plant and protect trees;Use public transport, walk or cycle when practical;Reduce food waste;Reduce, reuse and recycle")],["🎓","Student Actions",List("Organise SDG awareness campaigns;Conduct cleanliness drives;Promote environmental education;Join tree plantation activities;Encourage responsible consumption")],["🏘️","Community Actions",List("Support local environmental initiatives;Organise waste management programmes;Promote equal opportunities;Encourage sustainable practices")],["🌐","Global Actions",List("Support international cooperation;Encourage sustainable policies;Promote innovation and clean technology")]]}/></div><div class="head"><h2>THE FUTURE IS IN OUR HANDS.</h2><p>Let’s work together to make our planet cleaner, healthier, safer and more sustainable.</p><button class="btn" onClick=${()=>document.getElementById("ways").scrollIntoView()}>Start Making a Difference</button></div>`};
+const read=()=>{const h=location.hash.slice(1);return view[h]?h:"home"};
+function App(){const[p,set]=useState(read),[open,setOpen]=useState(false);
+useEffect(()=>{const f=()=>{set(read());setOpen(false);scrollTo({top:0,behavior:"instant"})};addEventListener("hashchange",f);return()=>removeEventListener("hashchange",f)},[]);
+const links=PAGES.map(([k,l])=>html`<a key=${k} href=${"#"+k} class=${k===p?"on":""}>${l}</a>`);
+return html`<nav><div class="bar"><a class="logo" href="#home">🌐 SDG – Sustainable Future</a><button class="btn ghost burger" style=${{margin:0,padding:"4px 14px"}} aria-label="Menu" aria-expanded=${open} onClick=${()=>setOpen(!open)}>☰</button><div class=${"links"+(open?" open":"")}>${links}</div></div></nav><main key=${p}>${view[p]()}</main>
+<footer><a class="logo" href="#home">🌐 SDG – Sustainable Future</a><p>Learn about the 17 goals and how to act on them.</p><p>${links}</p><p><a href="https://sdgs.un.org/goals" target="_blank" rel="noopener">Official UN SDG website</a></p><p>Follow the UN: ${[["𝕏 X","https://x.com/UN"],["📷 Instagram","https://www.instagram.com/unitednations"],["▶ YouTube","https://www.youtube.com/unitednations"],["f Facebook","https://www.facebook.com/unitednations"]].map(([l,u])=>html`<a key=${l} href=${u} target="_blank" rel="noopener">${l}</a>`)}</p><p>© 2026 SDG – Sustainable Future. An independent educational site.</p></footer>`}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script></body></html>
